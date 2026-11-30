@@ -17,17 +17,17 @@ blob-report/
 .env.*
 !.env.example
 
-# Sources de travail non publiées (originaux des visuels)
-eradicate-slop-ui/
-evenements/
-logo/
-slide flowers/
-roseraie_das_bouquets_uniques/
-Notre_maison_photo/
-animation_d_ouverture_florale*.html
+# Sources de travail non publiées (originaux des visuels, à la racine uniquement)
+/eradicate-slop-ui/
+/evenements/
+/logo/
+/slide flowers/
+/roseraie_das_bouquets_uniques/
+/Notre_maison_photo/
+/animation_d_ouverture_florale*.html
 
 # Squelette de méthode antérieur, non lié au site
-ROSERAIE_DAS/
+/ROSERAIE_DAS/
 
 # Éditeurs et système
 .idea/
