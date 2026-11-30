@@ -1,0 +1,41 @@
+# Dépendances
+node_modules/
+
+# Build Next.js et export statique
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# Tests
+test-results/
+playwright-report/
+blob-report/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Sources de travail non publiées (originaux des visuels)
+eradicate-slop-ui/
+evenements/
+logo/
+slide flowers/
+roseraie_das_bouquets_uniques/
+Notre_maison_photo/
+animation_d_ouverture_florale*.html
+
+# Squelette de méthode antérieur, non lié au site
+ROSERAIE_DAS/
+
+# Éditeurs et système
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+npm-debug.log*
