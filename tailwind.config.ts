@@ -20,6 +20,8 @@ const config: Config = {
           soft: "rgba(118, 40, 59, 0.12)",
           subtle: "rgba(118, 40, 59, 0.06)",
         },
+        /** Bordeaux profond du disque central du hero (#8B0014). */
+        wine: "#8B0014",
         rose: {
           botanical: "#D9A8B0",
           mist: "rgba(217, 168, 176, 0.25)",
@@ -34,6 +36,7 @@ const config: Config = {
         serif: ["var(--font-cormorant)", "Cormorant Garamond", "Georgia", "serif"],
         editorial: ["var(--font-source-serif)", "Source Serif 4", "Georgia", "serif"],
         sans: ["var(--font-jakarta)", "Plus Jakarta Sans", "system-ui", "sans-serif"],
+        didone: ["var(--font-bodoni)", "Bodoni Moda", "Georgia", "serif"],
       },
       letterSpacing: {
         editorial: "0.14em",

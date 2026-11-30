@@ -33,41 +33,46 @@ export const NAV_LINKS = [
   { label: "Contact", href: "/contact" },
 ] as const;
 
+/**
+ * Planches du hero : bouquets détourés (WebP à fond transparent) présentés
+ * dans le disque bordeaux, avec la légende synchronisée de la colonne gauche.
+ */
 export const HERO_SLIDES = [
   {
-    src: "/images/slide-flowers/slide-01.jpg",
-    alt: "Composition botanique de roses poudrées, alstroemerias et baies fraîches vue du dessus",
-    isCutoutPlate: true,
+    src: "/images/hero-cutouts/slide-02.webp",
+    name: "Velours écarlate",
+    detail:
+      "Roses rouges à boutons serrés, choisies une à une pour les déclarations, les anniversaires et les grands rendez-vous.",
+    alt: "Bouquet de roses rouges veloutées détouré sur fond transparent",
+    width: 548,
+    height: 541,
   },
   {
-    src: "/images/slide-flowers/slide-02.jpg",
-    alt: "Bouquet dense de roses rouges veloutées à tiges nobles",
-    isCutoutPlate: true,
+    src: "/images/hero-cutouts/slide-01.webp",
+    name: "Matin de tulle",
+    detail:
+      "Roses poudrées, alstroemerias et baies fraîches composées en bouquet rond, comme une brassée cueillie à l'aube.",
+    alt: "Composition de roses poudrées, alstroemerias et baies fraîches détourée sur fond transparent",
+    width: 680,
+    height: 586,
   },
   {
-    src: "/images/slide-flowers/slide-03.jpg",
-    alt: "Roses lilas et gypsophile vaporeux préparés à l'atelier Roseraie Das",
-    isCutoutPlate: true,
+    src: "/images/hero-cutouts/slide-03.webp",
+    name: "Brume rose",
+    detail:
+      "Roses lilas et gypsophile vaporeux, pour les remerciements, les fiançailles et les tables de fête.",
+    alt: "Bouquet de roses lilas et de gypsophile détouré sur fond transparent",
+    width: 568,
+    height: 544,
   },
   {
-    src: "/images/slide-flowers/slide-04.jpg",
-    alt: "Floraison blanche aérienne et feuillage de jardin en couronne naturelle",
-    isCutoutPlate: true,
-  },
-  {
-    src: "/images/slide-flowers/slide-05.jpg",
-    alt: "Nuage de fleurs cerisier rose tendre pour compositions sculpturales",
-    isCutoutPlate: true,
-  },
-  {
-    src: "/images/slide-flowers/slide-06.jpg",
-    alt: "Gerberas pêche, chrysanthèmes bordeaux et eucalyptus argenté en bouquet rond",
-    isCutoutPlate: true,
-  },
-  {
-    src: "/images/slide-flowers/slide-07.jpg",
-    alt: "Harmonie d'orchidées blanches, roses rouges, tulipes et renoncules",
-    isCutoutPlate: true,
+    src: "/images/hero-cutouts/slide-06.webp",
+    name: "Soleil pêche",
+    detail:
+      "Gerberas pêche, chrysanthèmes bordeaux et eucalyptus argenté : une composition chaleureuse pour les réceptions.",
+    alt: "Bouquet de gerberas pêche et chrysanthèmes bordeaux détouré sur fond transparent",
+    width: 578,
+    height: 589,
   },
 ] as const;
 

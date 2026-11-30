@@ -35,6 +35,16 @@ const jakarta = localFont({
   display: "swap",
 });
 
+// Didone d'affichage du hero (Bodoni Moda, axe optique variable).
+const bodoni = localFont({
+  src: [
+    { path: "./fonts/bodoni-moda-latin-variable.woff2", weight: "400 700", style: "normal" },
+  ],
+  variable: "--font-bodoni",
+  display: "swap",
+  adjustFontFallback: false,
+});
+
 const sourceSerif = localFont({
   src: [
     { path: "./fonts/source-serif-4-latin-400-normal.woff2", weight: "400", style: "normal" },
@@ -73,7 +83,7 @@ export default function RootLayout({
   return (
     <html
       lang="fr"
-      className={`${cormorant.variable} ${jakarta.variable} ${sourceSerif.variable}`}
+      className={`${cormorant.variable} ${jakarta.variable} ${bodoni.variable} ${sourceSerif.variable}`}
     >
       <body className="min-h-screen bg-ivory font-sans text-ink antialiased overflow-x-hidden flex flex-col">
         <CustomCursor />

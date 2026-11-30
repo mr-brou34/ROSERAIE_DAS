@@ -8,7 +8,8 @@ n'est générée ni chargée depuis un service externe.
 | `bouquets/` | 23 | Catalogue des bouquets, une photo par pièce |
 | `boutique/` | 5 | Réalisations et ambiance de l'atelier |
 | `evenements/` | 31 | Portfolio événementiel, réparti en séries |
-| `slide-flowers/` | 7 | Diapositives du hero d'accueil |
+| `slide-flowers/` | 7 | Planches sources du hero d'accueil |
+| `hero-cutouts/` | 4 | Bouquets détourés (WebP transparent) du hero, générés par `scripts/make-hero-cutouts.mjs` |
 | `preloader/` | 7 | Séquences du preloader floral |
 | `maison/` | 1 | Portrait de la maison |
 | `logo/` | 1 | Logo ROSERAIE DAS |

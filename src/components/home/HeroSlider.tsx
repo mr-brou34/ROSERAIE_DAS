@@ -4,18 +4,24 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { HERO_SLIDES } from "@/lib/constants";
-import { IVORY_BLUR_DATA_URL } from "@/lib/utils";
 
-const AUTOPLAY_MS = 5200;
+/** Rythme du timelapse : une planche toutes les 2 secondes. */
+const AUTOPLAY_MS = 2000;
+const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+
+const FACTS = [
+  { label: "Collection", value: "23 créations, de 20 000 à 75 000 FCFA" },
+  { label: "Livraison", value: "Grand Lomé, créneau confirmé avec l'atelier" },
+  { label: "Commande", value: "WhatsApp ou e-mail, réponse de la maison" },
+] as const;
 
 /**
- * Hero vertical multi-images.
- *
- * Chaque planche est composée en trois couches pour donner de la profondeur :
- * 1. un halo flou de la même image, très dilué, qui sert de fond ;
- * 2. le bouquet détouré, multiplié sur l'ivoire ;
- * 3. le titre ROSERAIE DAS, dont la seconde ligne passe devant les fleurs.
- * Les vues glissent verticalement, sans flèche, sans point, sans compteur.
+ * Hero éditorial « Text Behind Object » en trois plans :
+ * 1. la géométrie de fond (anneaux fins, disque bordeaux, cercles satellites) ;
+ * 2. le titre ROSERAIE DAS en Didone, posé dans le disque ;
+ * 3. le bouquet détouré, devant le titre, qui crée le relief.
+ * Le bouquet défile en fondu-échelle toutes les 2 s, avec pause au survol,
+ * points de pagination et légende synchronisée dans la colonne de gauche.
  */
 export function HeroSlider() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -39,161 +45,179 @@ export function HeroSlider() {
       setActiveIndex((prev) => (prev + 1) % HERO_SLIDES.length);
     }, AUTOPLAY_MS);
     return () => clearInterval(interval);
-  }, [paused, reducedMotion]);
+  }, [paused, reducedMotion, activeIndex]);
 
   useEffect(() => {
     const onVisibilityChange = () => setPaused(document.hidden);
     document.addEventListener("visibilitychange", onVisibilityChange);
-    return () =>
-      document.removeEventListener("visibilitychange", onVisibilityChange);
+    return () => document.removeEventListener("visibilitychange", onVisibilityChange);
   }, []);
 
-  /** Décalage vertical signé, le plus court, pour un défilement continu. */
-  function offsetFor(index: number) {
-    const total = HERO_SLIDES.length;
-    const raw = (index - activeIndex + total) % total;
-    return raw > total / 2 ? raw - total : raw;
-  }
+  const active = HERO_SLIDES[activeIndex];
+  const transition = reducedMotion
+    ? "none"
+    : `opacity 600ms ${EASE}, transform 600ms ${EASE}`;
 
   return (
     <section
       aria-label="Présentation florale de la Maison Roseraie Das"
       className="relative overflow-hidden bg-ivory"
     >
-      {/* Anneaux fins en rose poudré, écho au sceau circulaire de la maison */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <span className="absolute left-1/2 top-[52%] hidden h-[480px] w-[480px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-rose-botanical/40 sm:block" />
-        <span className="absolute left-1/2 top-[52%] hidden h-[660px] w-[660px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-burgundy/10 lg:block" />
-      </div>
+      <div className="mx-auto max-w-[1320px] px-5 pb-14 pt-8 sm:px-8 sm:pb-20 sm:pt-10 lg:px-12">
+        <div className="relative flex flex-col gap-8 lg:block">
+          {/* Colonne de légende, synchronisée avec la planche affichée */}
+          <div className="order-2 mx-auto max-w-md text-center lg:absolute lg:left-0 lg:top-1/2 lg:z-20 lg:mx-0 lg:w-[250px] lg:-translate-y-1/2 lg:text-left">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-burgundy">
+              Maison florale &amp; scénographie végétale
+            </p>
+            <span aria-hidden="true" className="mt-4 hidden h-px w-14 bg-burgundy/30 lg:block" />
 
-      <div className="relative mx-auto max-w-7xl px-5 pb-14 pt-8 sm:px-8 sm:pb-20 sm:pt-10 lg:px-12">
-        <div className="flex flex-col items-center gap-3 text-center">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-burgundy">
-            Maison florale &amp; scénographie végétale · Lomé, Togo
-          </p>
-          <span aria-hidden="true" className="h-px w-16 bg-burgundy/25" />
-        </div>
+            <div
+              key={activeIndex}
+              className="mt-6 animate-[fade-up_600ms_cubic-bezier(0.22,1,0.36,1)]"
+            >
+              <p className="font-serif text-2xl font-normal leading-tight text-burgundy sm:text-[28px]">
+                {active.name}
+              </p>
+              <p className="mt-3 font-editorial text-sm leading-relaxed text-ink-muted">
+                {active.detail}
+              </p>
+            </div>
 
-        <div
-          className="relative mt-1 sm:mt-3"
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
-          onFocusCapture={() => setPaused(true)}
-          onBlurCapture={() => setPaused(false)}
-        >
-          {/* Scène photographique : les planches glissent verticalement */}
-          <div className="relative mx-auto h-[400px] w-full max-w-5xl overflow-hidden sm:h-[500px] lg:h-[600px]">
-            <h1 className="sr-only">
-              Roseraie Das, maison florale et scénographie végétale à Lomé
-            </h1>
+            <p className="mt-6 flex items-center justify-center gap-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-ink-light lg:justify-start">
+              <span className="tabular-nums text-burgundy">
+                {String(activeIndex + 1).padStart(2, "0")}
+              </span>
+              <span aria-hidden="true" className="h-px w-8 bg-burgundy/25" />
+              <span className="tabular-nums">
+                {String(HERO_SLIDES.length).padStart(2, "0")}
+              </span>
+            </p>
 
-            {HERO_SLIDES.map((slide, index) => {
-              const offset = offsetFor(index);
-              const isActive = offset === 0;
+            <Link
+              href="/fleurs-bouquets"
+              className="mt-7 inline-flex items-center gap-2.5 border-b border-burgundy/30 pb-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-burgundy transition-colors hover:border-burgundy"
+            >
+              Parcourir les 23 créations
+            </Link>
+          </div>
 
-              return (
-                <div
-                  key={slide.src}
-                  aria-hidden={!isActive}
-                  className="pointer-events-none absolute inset-0 font-serif leading-none text-burgundy"
-                  style={{
-                    top: `${offset * 104}%`,
-                    opacity: isActive ? 1 : 0,
-                    transition: reducedMotion
-                      ? "none"
-                      : "top 1400ms cubic-bezier(0.22, 1, 0.36, 1), opacity 900ms ease-out",
-                  }}
-                >
-                  {/* Couche 1 : mot derrière les fleurs */}
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-x-0 top-[16%] text-center text-[clamp(2.4rem,9.5vw,7rem)] tracking-[0.14em]"
+          {/* Scène : anneaux, satellites, disque, titre, bouquet */}
+          <div
+            className="order-1 relative mx-auto w-full max-w-[900px] lg:mt-0"
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+            onFocusCapture={() => setPaused(true)}
+            onBlurCapture={() => setPaused(false)}
+          >
+            <div className="relative mx-auto aspect-square w-full">
+              {/* Couche 0 : anneaux concentriques et cercles satellites */}
+              <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+                <span className="absolute left-1/2 top-1/2 h-full w-full -translate-x-1/2 -translate-y-1/2 rounded-full border border-[rgba(139,0,20,0.18)]" />
+                <span className="absolute left-1/2 top-1/2 h-[86%] w-[86%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[rgba(139,0,20,0.18)]" />
+                <span className="absolute right-[1%] top-[19%] aspect-square w-[3.2%] rounded-full bg-wine" />
+                <span className="absolute bottom-[15%] left-[4%] aspect-square w-[2.4%] rounded-full bg-wine" />
+                <span className="absolute bottom-[6%] right-[13%] aspect-square w-[1.6%] rounded-full bg-wine" />
+              </div>
+
+              {/* Le disque bordeaux porte les deux couches avant */}
+              <div className="absolute left-1/2 top-1/2 aspect-square w-[84%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-wine sm:w-[66%]">
+                {/* Couche 1 : typographie Didone, entièrement contenue dans le disque */}
+                <div className="absolute inset-0 z-10 flex flex-col items-center px-[5%] pt-[11%] text-center">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-rose-botanical sm:text-[11px]">
+                    Maison florale · Lomé
+                  </p>
+                  <h1
+                    aria-label="Roseraie Das, maison florale et scénographie végétale à Lomé"
+                    className="mt-[5%] font-didone text-[clamp(2.6rem,9.5vw,5.6rem)] font-normal uppercase leading-[0.95] tracking-[0.01em] text-ivory"
                   >
-                    ROSERAIE
-                  </span>
-
-                  {/* Couche 2 : bouquet détouré, multiplié sur l'ivoire */}
-                  <div className="absolute inset-x-0 top-0 h-[80%]">
-                    <Image
-                      src={slide.src}
-                      alt=""
-                      aria-hidden="true"
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 70vw"
-                      className="scale-110 object-contain opacity-20 blur-2xl mix-blend-multiply"
-                    />
-                    <Image
-                      src={slide.src}
-                      alt={slide.alt}
-                      fill
-                      priority={index < 2}
-                      sizes="(max-width: 1024px) 100vw, 70vw"
-                      placeholder="blur"
-                      blurDataURL={IVORY_BLUR_DATA_URL}
-                      className="object-contain p-2 mix-blend-multiply sm:p-5 lg:p-6"
-                    />
-                  </div>
-
-                  {/* Couche 3 : mot devant les fleurs */}
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-x-0 bottom-[4%] text-center text-[clamp(2.4rem,9.5vw,7rem)] tracking-[0.14em] [text-shadow:0_2px_18px_rgba(245,240,232,0.9)] sm:bottom-[6%]"
-                  >
-                    DAS
-                  </span>
+                    <span aria-hidden="true" className="block">
+                      ROSERAIE
+                    </span>
+                    <span aria-hidden="true" className="block">
+                      DAS
+                    </span>
+                  </h1>
                 </div>
-              );
-            })}
+
+                {/* Couche 2 : bouquet détouré, devant les lettres */}
+                <div className="pointer-events-none absolute inset-x-0 bottom-[-9%] z-20 h-[58%]">
+                  {HERO_SLIDES.map((slide, index) => {
+                    const isActive = index === activeIndex;
+                    return (
+                      <Image
+                        key={slide.src}
+                        src={slide.src}
+                        alt={isActive ? slide.alt : ""}
+                        width={slide.width}
+                        height={slide.height}
+                        priority={index === 0}
+                        sizes="(max-width: 640px) 66vw, 44vw"
+                        className="absolute inset-0 mx-auto h-full w-auto max-w-full origin-bottom object-contain object-bottom"
+                        style={{
+                          opacity: isActive ? 1 : 0,
+                          transform: isActive ? "scale(1)" : "scale(0.94)",
+                          filter: "drop-shadow(0 18px 28px rgba(60, 0, 8, 0.35))",
+                          transition,
+                        }}
+                      />
+                    );
+                  })}
+                </div>
+
+                {/* Filet intérieur, très discret, pour border le disque */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-[4%] z-0 rounded-full border border-ivory/10"
+                />
+              </div>
+            </div>
+
+            {/* Points de pagination */}
+            <div className="mt-8 flex items-center justify-center gap-1.5">
+              {HERO_SLIDES.map((slide, index) => {
+                const isActive = index === activeIndex;
+                return (
+                  <button
+                    key={slide.src}
+                    type="button"
+                    onClick={() => setActiveIndex(index)}
+                    aria-label={`Afficher ${slide.name}`}
+                    aria-current={isActive ? "true" : undefined}
+                    className="group flex h-8 items-center justify-center px-1.5"
+                  >
+                    <span
+                      className={`h-1.5 rounded-full transition-all duration-500 ${
+                        isActive
+                          ? "w-7 bg-wine"
+                          : "w-1.5 bg-burgundy/25 group-hover:bg-burgundy/50"
+                      }`}
+                    />
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
 
-        {/* Ligne éditoriale et repères concrets */}
-        <div className="mx-auto mt-10 max-w-3xl text-center sm:mt-12">
-          <p className="font-serif text-2xl font-normal leading-snug text-ink sm:text-3xl">
-            L&apos;art du végétal,{" "}
-            <span className="italic text-burgundy">composé à la main</span>{" "}
-            chaque matin à Lomé.
-          </p>
-          <p className="mx-auto mt-4 max-w-xl font-editorial text-sm leading-relaxed text-ink-muted sm:text-base">
-            Vingt-trois créations au catalogue, des tiges choisies une à une et
-            des décors pensés pour les mariages, les réceptions et les hommages.
-            Chaque demande est confirmée avec l&apos;atelier avant la livraison.
-          </p>
-
-          <dl className="mt-8 grid grid-cols-1 gap-4 border-y border-atelier py-5 text-center sm:grid-cols-3 sm:gap-6">
-            <div>
+        {/* Repères concrets, sur une seule ligne éditoriale */}
+        <dl className="mx-auto mt-10 grid max-w-4xl grid-cols-1 gap-5 border-t border-atelier pt-6 text-center sm:mt-12 sm:grid-cols-3 sm:gap-6">
+          {FACTS.map((fact, index) => (
+            <div
+              key={fact.label}
+              className={
+                index === 1
+                  ? "sm:border-x sm:border-atelier sm:px-4"
+                  : undefined
+              }
+            >
               <dt className="text-[10px] font-semibold uppercase tracking-[0.24em] text-burgundy">
-                Collection
+                {fact.label}
               </dt>
-              <dd className="mt-1 font-editorial text-sm text-ink">
-                23 créations, de 20 000 à 75 000 FCFA
-              </dd>
+              <dd className="mt-1 font-editorial text-sm text-ink">{fact.value}</dd>
             </div>
-            <div className="sm:border-x sm:border-atelier sm:px-4">
-              <dt className="text-[10px] font-semibold uppercase tracking-[0.24em] text-burgundy">
-                Livraison
-              </dt>
-              <dd className="mt-1 font-editorial text-sm text-ink">
-                Grand Lomé, créneau confirmé avec l&apos;atelier
-              </dd>
-            </div>
-            <div>
-              <dt className="text-[10px] font-semibold uppercase tracking-[0.24em] text-burgundy">
-                Commande
-              </dt>
-              <dd className="mt-1 font-editorial text-sm text-ink">
-                WhatsApp ou e-mail, réponse de la maison
-              </dd>
-            </div>
-          </dl>
-
-          <Link
-            href="/fleurs-bouquets"
-            className="mt-7 inline-flex items-center gap-2.5 border-b border-burgundy/30 pb-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-burgundy transition-colors hover:border-burgundy"
-          >
-            Parcourir les 23 créations
-          </Link>
-        </div>
+          ))}
+        </dl>
       </div>
     </section>
   );
