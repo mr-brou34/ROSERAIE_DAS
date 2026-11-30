@@ -140,8 +140,10 @@ export function HeroSlider() {
                   </h1>
                 </div>
 
-                {/* Couche 2 : bouquet détouré, devant les lettres */}
-                <div className="pointer-events-none absolute inset-x-0 bottom-[-9%] z-20 h-[58%]">
+                {/* Couche 2 : bouquet détouré, devant les lettres.
+                    Il remonte sur la moitié basse de « DAS » pour que
+                    l'occlusion soit franche, sans rendre le nom illisible. */}
+                <div className="pointer-events-none absolute inset-x-0 bottom-[-17%] z-20 h-[80%] sm:h-[76%]">
                   {HERO_SLIDES.map((slide, index) => {
                     const isActive = index === activeIndex;
                     return (
