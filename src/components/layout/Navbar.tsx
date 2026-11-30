@@ -36,12 +36,12 @@ export function Navbar() {
           className="group flex items-center gap-3 focus:outline-none focus-visible:ring-1 focus-visible:ring-burgundy"
           aria-label="Accueil Roseraie Das"
         >
-          <span className="relative h-10 w-10 overflow-hidden rounded-full border border-burgundy/20 bg-ivory-warm transition-transform duration-500 group-hover:scale-105 sm:h-11 sm:w-11">
+          <span className="relative h-12 w-12 overflow-hidden rounded-full border border-burgundy/20 bg-ivory-warm transition-transform duration-500 group-hover:scale-105 sm:h-14 sm:w-14">
             <Image
               src={SITE_CONFIG.logoPath}
               alt="Sceau Roseraie Das"
               fill
-              sizes="44px"
+              sizes="56px"
               className="object-cover"
               priority
             />
