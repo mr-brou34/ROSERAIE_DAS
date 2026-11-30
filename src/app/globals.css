@@ -38,6 +38,11 @@
   -webkit-mask-image: radial-gradient(ellipse 76% 76% at 50% 50%, #000 58%, transparent 98%);
 }
 
+/* Ruban de clôture : extrémités en biseau, façon galon sanglé */
+.ribbon-notch {
+  clip-path: polygon(0 0, 100% 0, 97.5% 50%, 100% 100%, 0 100%, 2.5% 50%);
+}
+
 /* Barre de défilement sobre accordée à la palette */
 ::-webkit-scrollbar {
   width: 8px;

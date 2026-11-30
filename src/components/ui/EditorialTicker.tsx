@@ -1,25 +1,44 @@
 import React from "react";
 import { TICKER_ITEMS } from "@/lib/constants";
+import { cn } from "@/lib/utils";
 
-export function EditorialTicker() {
+type EditorialTickerProps = {
+  /** `dark` : ruban bordeaux, texte rose poudré. */
+  tone?: "light" | "dark";
+  className?: string;
+};
+
+export function EditorialTicker({
+  tone = "light",
+  className,
+}: EditorialTickerProps) {
   const ribbonText = TICKER_ITEMS.join(" · ");
 
   return (
-    <section
+    <div
       aria-label="Savoir-faire de la Maison"
-      className="w-full overflow-hidden border-y border-atelier bg-ivory-warm py-4 text-burgundy"
+      className={cn(
+        "w-full overflow-hidden py-4",
+        tone === "dark"
+          ? "bg-burgundy-dark text-rose-botanical"
+          : "border-y border-atelier bg-ivory-warm text-burgundy",
+        className
+      )}
     >
       <div className="flex w-max animate-ticker items-center whitespace-nowrap">
         {[0, 1, 2, 3].map((idx) => (
           <span
             key={idx}
             aria-hidden={idx > 0}
-            className="mx-6 font-serif text-lg italic tracking-[0.08em] text-burgundy sm:text-xl"
+            className={cn(
+              "mx-6 font-serif text-lg italic tracking-[0.08em] sm:text-xl",
+              tone === "dark" ? "text-rose-botanical" : "text-burgundy"
+            )}
           >
             {ribbonText} ·
           </span>
         ))}
       </div>
-    </section>
+    </div>
   );
 }
