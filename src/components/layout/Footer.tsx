@@ -12,7 +12,7 @@ export function Footer() {
   const [legalModal, setLegalModal] = useState<LegalModalType>(null);
 
   return (
-    <footer className="border-t border-atelier bg-ivory text-ink">
+    <footer className="border-t border-atelier bg-ivory pb-[env(safe-area-inset-bottom)] text-ink">
       <div className="mx-auto max-w-7xl px-6 py-14 sm:px-8 lg:px-12 lg:py-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-8">
           {/* Identité de la Maison */}

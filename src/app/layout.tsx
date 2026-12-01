@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
@@ -57,6 +57,14 @@ const sourceSerif = localFont({
   variable: "--font-source-serif",
   display: "swap",
 });
+
+// viewport-fit=cover : indispensable pour que env(safe-area-inset-*) soit
+// renseigné sur iOS (encoche et barre d'accueil).
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
 
 export const metadata: Metadata = {
   title: {

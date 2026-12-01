@@ -49,7 +49,7 @@ export function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-[#76283B]/10 bg-ivory/95 backdrop-blur-md">
+    <header className="sticky top-0 z-40 w-full border-b border-[#76283B]/10 bg-ivory/95 pt-[env(safe-area-inset-top)] backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5 sm:px-8 lg:px-12">
         {/* Marque éditoriale */}
         <Link
@@ -144,7 +144,7 @@ export function Navbar() {
             role="dialog"
             aria-modal="true"
             aria-label="Menu de navigation"
-            className="fixed inset-0 z-[60] flex flex-col justify-between overflow-y-auto overscroll-contain bg-ivory px-6 py-6 lg:hidden"
+            className="fixed inset-0 z-[60] flex flex-col justify-between overflow-y-auto overscroll-contain bg-ivory px-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-[calc(1.5rem+env(safe-area-inset-top))] lg:hidden"
           >
             <div className="flex items-center justify-between border-b border-atelier pb-4">
               <Link
