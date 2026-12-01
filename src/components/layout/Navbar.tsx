@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -11,6 +12,8 @@ import { cn } from "@/lib/utils";
 export function Navbar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const openButtonRef = useRef<HTMLButtonElement | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     setMobileOpen(false);
@@ -19,6 +22,7 @@ export function Navbar() {
   useEffect(() => {
     if (mobileOpen) {
       document.body.style.overflow = "hidden";
+      closeButtonRef.current?.focus();
     } else {
       document.body.style.overflow = "";
     }
@@ -27,8 +31,25 @@ export function Navbar() {
     };
   }, [mobileOpen]);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setMobileOpen(false);
+        openButtonRef.current?.focus();
+      }
+    }
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [mobileOpen]);
+
+  function closeMobile() {
+    setMobileOpen(false);
+    openButtonRef.current?.focus();
+  }
+
   return (
-    <header className="sticky top-0 z-40 w-full backdrop-blur-md bg-[#F5F0E8]/80 border-b border-[#76283B]/10">
+    <header className="sticky top-0 z-40 w-full border-b border-[#76283B]/10 bg-ivory/95 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3.5 sm:px-8 lg:px-12">
         {/* Marque éditoriale */}
         <Link
@@ -100,6 +121,7 @@ export function Navbar() {
           </Link>
 
           <button
+            ref={openButtonRef}
             type="button"
             onClick={() => setMobileOpen(true)}
             aria-label="Ouvrir le menu de navigation"
@@ -113,75 +135,79 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Panneau mobile */}
-      {mobileOpen && (
-        <div
-          id="mobile-nav-sheet"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Menu de navigation"
-          className="fixed inset-0 z-50 flex flex-col justify-between bg-ivory px-6 py-6 lg:hidden"
-        >
-          <div className="flex items-center justify-between border-b border-atelier pb-4">
-            <Link
-              href="/"
-              onClick={() => setMobileOpen(false)}
-              className="font-serif text-xl font-semibold tracking-[0.18em] text-burgundy"
-            >
-              {SITE_CONFIG.name}
-            </Link>
-            <button
-              type="button"
-              onClick={() => setMobileOpen(false)}
-              aria-label="Fermer le menu"
-              className="inline-flex h-10 w-10 items-center justify-center border border-burgundy/20 text-burgundy"
-            >
-              <XMarkIcon className="h-5 w-5" aria-hidden="true" />
-            </button>
-          </div>
-
-          <nav
-            aria-label="Navigation mobile"
-            className="flex flex-col gap-5 py-8"
+      {/* Panneau mobile : porté dans <body> via un portail, car le backdrop-blur
+          du header crée un bloc conteneur qui emprisonne les enfants en fixed. */}
+      {mobileOpen &&
+        createPortal(
+          <div
+            id="mobile-nav-sheet"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menu de navigation"
+            className="fixed inset-0 z-[60] flex flex-col justify-between overflow-y-auto overscroll-contain bg-ivory px-6 py-6 lg:hidden"
           >
-            {NAV_LINKS.map((link) => {
-              const isActive =
-                link.href === "/"
-                  ? pathname === "/"
-                  : pathname.startsWith(link.href);
+            <div className="flex items-center justify-between border-b border-atelier pb-4">
+              <Link
+                href="/"
+                onClick={closeMobile}
+                className="font-serif text-xl font-semibold tracking-[0.18em] text-burgundy"
+              >
+                {SITE_CONFIG.name}
+              </Link>
+              <button
+                ref={closeButtonRef}
+                type="button"
+                onClick={closeMobile}
+                aria-label="Fermer le menu"
+                className="inline-flex h-10 w-10 items-center justify-center border border-burgundy/20 text-burgundy"
+              >
+                <XMarkIcon className="h-5 w-5" aria-hidden="true" />
+              </button>
+            </div>
 
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMobileOpen(false)}
-                  className={cn(
-                    "font-serif text-3xl tracking-wide transition-colors",
-                    isActive
-                      ? "italic text-burgundy"
-                      : "text-ink hover:text-burgundy"
-                  )}
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
-          </nav>
-
-          <div className="space-y-4 border-t border-atelier pt-6">
-            <Link
-              href="/commander"
-              onClick={() => setMobileOpen(false)}
-              className="flex w-full items-center justify-center border border-burgundy bg-burgundy px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-ivory transition-colors hover:bg-burgundy-dark"
+            <nav
+              aria-label="Navigation mobile"
+              className="flex flex-col gap-5 py-8"
             >
-              Commander
-            </Link>
-            <p className="text-center text-xs tracking-wider text-ink-muted">
-              {SITE_CONFIG.city} · {SITE_CONFIG.phones[0]}
-            </p>
-          </div>
-        </div>
-      )}
+              {NAV_LINKS.map((link) => {
+                const isActive =
+                  link.href === "/"
+                    ? pathname === "/"
+                    : pathname.startsWith(link.href);
+
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={closeMobile}
+                    className={cn(
+                      "font-serif text-3xl tracking-wide transition-colors",
+                      isActive
+                        ? "italic text-burgundy"
+                        : "text-ink hover:text-burgundy"
+                    )}
+                  >
+                    {link.label}
+                  </Link>
+                );
+              })}
+            </nav>
+
+            <div className="space-y-4 border-t border-atelier pt-6">
+              <Link
+                href="/commander"
+                onClick={closeMobile}
+                className="flex w-full items-center justify-center border border-burgundy bg-burgundy px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-ivory transition-colors hover:bg-burgundy-dark"
+              >
+                Commander
+              </Link>
+              <p className="text-center text-xs tracking-wider text-ink-muted">
+                {SITE_CONFIG.city} · {SITE_CONFIG.phones[0]}
+              </p>
+            </div>
+          </div>,
+          document.body
+        )}
     </header>
   );
 }

@@ -142,8 +142,10 @@ export function HeroSlider() {
 
                 {/* Couche 2 : bouquet détouré, devant les lettres.
                     Il remonte sur la moitié basse de « DAS » pour que
-                    l'occlusion soit franche, sans rendre le nom illisible. */}
-                <div className="pointer-events-none absolute inset-x-0 bottom-[-17%] z-20 h-[80%] sm:h-[76%]">
+                    l'occlusion soit franche, sans rendre le nom illisible.
+                    Sur mobile le titre est plus court : le bouquet descend
+                    d'un cran pour laisser respirer la seconde ligne. */}
+                <div className="pointer-events-none absolute inset-x-0 bottom-[-18%] z-20 h-[76%] sm:bottom-[-17%] sm:h-[76%]">
                   {HERO_SLIDES.map((slide, index) => {
                     const isActive = index === activeIndex;
                     return (
